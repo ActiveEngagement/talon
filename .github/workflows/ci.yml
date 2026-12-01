@@ -38,7 +38,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
       - name: Cache Composer & vendor
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: |
             ${{ steps.composer-cache.outputs.dir }}
@@ -52,7 +52,7 @@ jobs:
 
       - name: Cache PHPStan result
         if: matrix.check == 'phpstan'
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .phpstan-cache
           key: phpstan-${{ runner.os }}-${{ github.sha }}
@@ -60,7 +60,7 @@ jobs:
 
       - name: Cache Rector result
         if: matrix.check == 'rector'
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: .rector-cache
           key: rector-${{ runner.os }}-${{ github.sha }}
